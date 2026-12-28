@@ -1,4 +1,4 @@
-const CACHE = 'darb-badr-v1';
+const CACHE = 'darb-badr-v3';
 const SHELL = [
   './', './index.html', './styles.css', './bundle.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
@@ -16,22 +16,24 @@ self.addEventListener('activate', e => {
   );
 });
 
+// app files (html/js/json) go to the network first so updates land immediately;
+// heavy binary assets (glb, images) stay cache-first
+const NETWORK_FIRST = /\.(html|js|json|webmanifest)$/;
+
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.includes('/data/')) {
-    // map tiles: cache first, then network
+
+  if (NETWORK_FIRST.test(url.pathname) || url.pathname.endsWith('/')) {
     e.respondWith(
-      caches.open(CACHE).then(async c => {
-        const hit = await c.match(e.request);
-        if (hit) return hit;
-        const res = await fetch(e.request);
-        if (res.ok) c.put(e.request, res.clone());
+      fetch(e.request).then(res => {
+        if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
         return res;
-      })
+      }).catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html')))
     );
     return;
   }
+
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
