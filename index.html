@@ -84,7 +84,10 @@
     </div>
     <div id="topbar">
       <div id="zone">الحي المتميز</div>
-      <button id="btnPause" aria-label="pause">❚❚</button>
+      <div class="tbtns">
+        <button id="btnCam" aria-label="camera">كاميرا</button>
+        <button id="btnPause" aria-label="pause">❚❚</button>
+      </div>
     </div>
     <div id="touch" class="hidden">
       <div class="pad left">
@@ -109,14 +112,24 @@
     </div>
   </div>
 
-  <!-- ============ LOADER ============ -->
+  <!-- ============ INTRO ============ -->
   <div id="loader" class="screen">
+    <div class="intro-glow"></div>
+    <div class="intro">
+      <div class="intro-mark"><span class="i1">دَرْب</span><span class="i2">بدر</span></div>
+      <div class="intro-rule"></div>
+      <div class="intro-line">الحي المتميز · مدينة بدر</div>
+      <div class="intro-sub">شوارع ومباني حقيقية من خرائط المنطقة · ١٦ مجاورة</div>
+    </div>
     <div class="loadwrap">
-      <div class="logo small">دَرْب<span>بدر</span></div>
       <div class="lbar"><i id="lfill"></i></div>
       <div id="ltext">بنجهّز الشارع…</div>
     </div>
+    <div class="intro-skip">دوس في أي مكان</div>
   </div>
+
+  <!-- ============ ROTATE HINT ============ -->
+  <div id="rotate" class="hidden"><div class="rot-ico">▭</div><div>لف الموبايل بالعرض</div></div>
 </div>
 <script src="bundle.js"></script>
 </body>
