@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>دَرْب بدر — DARB BADR</title>
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view"></canvas>
+
+  <!-- ============ MAIN MENU ============ -->
+  <div id="menu" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-top">
+      <div class="brand">
+        <div class="logo">دَرْب<span>بدر</span></div>
+        <div class="sub">DARB BADR</div>
+      </div>
+      <div class="loc">الحي المتميز · مدينة بدر</div>
+    </div>
+    <div class="menu-bottom">
+      <button id="btnPlay" class="primary">
+        <span class="ar">ابدأ اللعب</span>
+        <span class="en">PLAY</span>
+      </button>
+      <div class="row">
+        <button id="btnSettings" class="ghost">الإعدادات</button>
+        <button id="btnAbout" class="ghost">عن اللعبة</button>
+      </div>
+      <div class="hint">اسحب يمين/شمال للسكانة · بانزين · فرامل</div>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS ============ -->
+  <div id="settings" class="screen hidden">
+    <div class="panel">
+      <h2>الإعدادات</h2>
+      <label class="opt"><span>الصوت</span><input id="optSound" type="checkbox" checked></label>
+      <label class="opt"><span>الاهتزاز</span><input id="optHaptic" type="checkbox" checked></label>
+      <label class="opt"><span>جودة الرسم</span>
+        <select id="optQuality">
+          <option value="auto">تلقائي</option>
+          <option value="low">خفيف</option>
+          <option value="high">عالي</option>
+        </select>
+      </label>
+      <label class="opt"><span>التحكم</span>
+        <select id="optCtrl">
+          <option value="auto">تلقائي</option>
+          <option value="touch">لمس</option>
+          <option value="keys">كيبورد</option>
+        </select>
+      </label>
+      <button id="btnCloseSettings" class="primary small">رجوع</button>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <div id="about" class="screen hidden">
+    <div class="panel">
+      <h2>عن اللعبة</h2>
+      <p>دَرْب بدر — عالم مفتوح في الحي المتميز، مدينة بدر. الشوارع والمباني والعناوين مبنية من بيانات خرائط OpenStreetMap الحقيقية للمنطقة (٤٠٨٦ عنوان، ١٢٥ كم شوارع).</p>
+      <p>النسخة الأولى: الحي المتميز كامل، ١٦ مجاورة.</p>
+      <p class="tiny">بيانات الخرائط © مساهمو OpenStreetMap — رخصة ODbL.</p>
+      <button id="btnCloseAbout" class="primary small">رجوع</button>
+    </div>
+  </div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="speedo">
+      <div class="val"><span id="kmh">0</span><span class="unit">كم/س</span></div>
+      <div class="bar"><i id="rpm"></i></div>
+    </div>
+    <div id="topbar">
+      <div id="zone">الحي المتميز</div>
+      <button id="btnPause" aria-label="pause">❚❚</button>
+    </div>
+    <div id="touch" class="hidden">
+      <div class="pad left">
+        <button id="tLeft" class="tbtn">◀</button>
+        <button id="tRight" class="tbtn">▶</button>
+      </div>
+      <div class="pad right">
+        <button id="tBrake" class="tbtn brake">فرامل</button>
+        <button id="tGas" class="tbtn gas">بانزين</button>
+      </div>
+      <button id="tHand" class="hand">هاند</button>
+    </div>
+    <div id="fps"></div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>متوقف</h2>
+      <button id="btnResume" class="primary small">كمّل</button>
+      <button id="btnToMenu" class="ghost">القائمة الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader" class="screen">
+    <div class="loadwrap">
+      <div class="logo small">دَرْب<span>بدر</span></div>
+      <div class="lbar"><i id="lfill"></i></div>
+      <div id="ltext">بنجهّز الشارع…</div>
+    </div>
+  </div>
+</div>
+<script src="bundle.js"></script>
+</body>
+</html>
