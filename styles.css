@@ -54,7 +54,20 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #settings,#about,#pause{align-items:center;justify-content:center;background:rgba(5,7,10,.62);backdrop-filter:blur(14px)}
 .panel{width:min(380px,88vw);background:var(--glass);border:1px solid var(--stroke);
   border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;
-  box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+  max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* short landscape phones: keep the panel compact and scrollable */
+@media (max-height:460px){
+  .panel{padding:14px 18px;gap:8px;border-radius:16px;width:min(420px,80vw)}
+  #settings .panel{width:min(580px,88vw);display:grid;grid-template-columns:1fr 1fr;
+    column-gap:20px;row-gap:4px;align-items:center}
+  #settings .panel h2{grid-column:1/-1}
+  #settings .panel .primary.small{grid-column:1/-1;justify-self:center;min-width:180px}
+  .panel h2{font-size:14px;margin:0}
+  .opt{padding:7px 0;font-size:13px}
+  .opt input[type=checkbox]{width:18px;height:18px}
+  .panel .primary.small{padding:9px 16px;font-size:13px}
+}
 .panel h2{margin:0 0 4px;font-size:17px;font-weight:700}
 .panel p{margin:0;font-size:13px;line-height:1.75;color:rgba(242,236,224,.82)}
 .panel p.tiny{font-size:10px;color:rgba(242,236,224,.45)}
