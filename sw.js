@@ -1,9 +1,9 @@
-const CACHE = 'darb-badr-v11';
+const CACHE = 'darb-badr-v12';
 // everything the game needs to boot and drive with no network at all
 const SHELL = [
   './', './index.html', './styles.css', './bundle.js',
   './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png',
-  './car.glb', './world.json',
+  './car.glb', './traffic.glb', './world.json', './sky.hdr',
 ];
 
 self.addEventListener('install', e => {
