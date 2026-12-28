@@ -1,43 +1,49 @@
-const CACHE = 'darb-badr-v3';
+const CACHE = 'darb-badr-v4';
+// everything the game needs to boot and drive with no network at all
 const SHELL = [
   './', './index.html', './styles.css', './bundle.js',
-  './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png',
   './car.glb', './world.json',
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    // cache one by one: a single miss must not abort the whole install
+    await Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-// app files (html/js/json) go to the network first so updates land immediately;
-// heavy binary assets (glb, images) stay cache-first
-const NETWORK_FIRST = /\.(html|js|json|webmanifest)$/;
-
+// cache-first so the game opens instantly and works offline; the copy is
+// refreshed in the background whenever the network is there
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
 
-  if (NETWORK_FIRST.test(url.pathname) || url.pathname.endsWith('/')) {
-    e.respondWith(
-      fetch(e.request).then(res => {
-        if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
-        return res;
-      }).catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html')))
-    );
-    return;
-  }
-
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    const net = fetch(req).then(res => {
+      if (res && res.ok) cache.put(req, res.clone());
       return res;
-    }).catch(() => caches.match('./index.html')))
-  );
+    }).catch(() => null);
+    if (hit) { e.waitUntil(net); return hit; }
+    const res = await net;
+    if (res) return res;
+    if (req.mode === 'navigate') {
+      return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+    }
+    return new Response('{"offline":true}', { status: 504, headers: { 'content-type': 'application/json' } });
+  })());
 });
