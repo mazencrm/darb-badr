@@ -134,13 +134,13 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .intro{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;
   animation:introIn .9s cubic-bezier(.2,.7,.2,1) both}
 .intro-mark{display:flex;align-items:baseline;gap:10px;font-weight:800;letter-spacing:-2px}
-.intro-mark .i1{font-size:64px;color:#f4efe4;text-shadow:0 6px 40px rgba(0,0,0,.7)}
-.intro-mark .i2{font-size:34px;color:var(--sand);letter-spacing:-1px}
+.intro-mark .i1{font-size:60px;color:#faf6ec;text-shadow:0 6px 40px rgba(0,0,0,.8)}
+.intro-mark .i2{font-size:40px;color:#e8d3a4;letter-spacing:-1px;text-shadow:0 4px 26px rgba(0,0,0,.7)}
 .intro-rule{width:0;height:2px;background:linear-gradient(90deg,rgba(201,162,39,0),var(--gold),rgba(201,162,39,0));
   animation:ruleIn 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
-.intro-line{font-size:13px;letter-spacing:.06em;color:rgba(242,236,224,.78);
+.intro-line{font-size:13.5px;letter-spacing:.06em;color:rgba(248,243,232,.95);
   animation:fadeUp .8s .5s ease both}
-.intro-sub{font-size:10.5px;color:rgba(242,236,224,.42);animation:fadeUp .8s .7s ease both}
+.intro-sub{font-size:11px;color:rgba(244,238,226,.66);animation:fadeUp .8s .7s ease both}
 .loadwrap{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);
   display:flex;flex-direction:column;align-items:center;gap:9px;width:min(300px,70vw)}
 .intro-skip{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);font-size:9.5px;
@@ -152,8 +152,12 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 
 /* ---------- rotate hint ---------- */
 #rotate{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:14px;background:#070a0e;color:rgba(242,236,224,.85);
-  font-size:15px;letter-spacing:.02em}
+  align-items:center;justify-content:center;gap:0;
+  background:radial-gradient(120% 90% at 50% 30%, #131922 0%, #070a0e 62%, #05070a 100%);
+  color:rgba(242,236,224,.9);font-size:15px;letter-spacing:.02em}
+#rotate .intro{animation:introIn .7s cubic-bezier(.2,.7,.2,1) both}
+.rot-line{font-size:14px;color:rgba(248,243,232,.9);margin-top:6px}
+#btnPortrait{margin-top:18px}
 #rotate .rot-ico{font-size:40px;color:var(--sand);animation:rotHint 1.8s ease-in-out infinite}
 @keyframes rotHint{0%,100%{transform:rotate(0)}50%{transform:rotate(-90deg)}}
 
