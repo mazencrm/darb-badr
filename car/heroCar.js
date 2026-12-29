@@ -33,7 +33,8 @@ const WHEELS = {
 
 export async function buildHeroCar(THREE, opts = {}) {
   const url = opts.url || './car-concept.glb';
-  let paintSpec = { color: opts.paint === undefined ? PRESETS[0].color : opts.paint,
+  const norm = (c) => (typeof c === 'string' && c[0] !== '#') ? '#' + c : c;
+  let paintSpec = { color: opts.paint === undefined ? PRESETS[0].color : norm(opts.paint),
                     metalness: 0.55, roughness: 0.22 };
   if (paintSpec.color && typeof paintSpec.color === 'object') {
     paintSpec = { color: paintSpec.color.color, metalness: paintSpec.color.metalness ?? 0.55,
@@ -341,8 +342,15 @@ export async function buildHeroCar(THREE, opts = {}) {
       color = spec.color; metalness = spec.metalness; roughness = spec.roughness;
     } else { color = spec; }
     if (color === undefined || color === null) return;
-    const c = new THREE.Color(color);
-    for (const m of paintMats) {
+    const c = new THREE.Color(norm(color));
+    // merged meshes hold cloned materials, so collect paint from the live graph
+    const targets = new Set(paintMats);
+    group.traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      const list = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of list) if ((m.name || '').toLowerCase().startsWith('paint')) targets.add(m);
+    });
+    for (const m of targets) {
       m.color.copy(c);
       if (metalness !== undefined) m.metalness = metalness;
       if (roughness !== undefined) m.roughness = roughness;
