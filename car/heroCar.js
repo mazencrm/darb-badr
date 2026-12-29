@@ -299,6 +299,24 @@ export async function buildHeroCar(THREE, opts = {}) {
   // its own transform: add the root itself so nothing is re-parented twice.
   group.add(root);
   group.updateMatrixWorld(true);
+  // ---------------------------------------------------------------- wheel arch liners
+  // the model's wheel wells are hollow black; a dark grey inner shell reads as a liner
+  {
+    const linerMat = new THREE.MeshStandardMaterial({
+      color: 0x1b1e23, roughness: 0.95, metalness: 0.0, side: THREE.BackSide,
+    });
+    const linerGeo = new THREE.CylinderGeometry(0.372, 0.372, 0.30, 28, 1, true, 0, Math.PI);
+    linerGeo.rotateZ(Math.PI / 2);   // axis along X, shell on top
+    for (const r of rigs) {
+      const liner = new THREE.Mesh(linerGeo, linerMat);
+      liner.name = 'archLiner';
+      liner.position.copy(r.steer.position);
+      liner.position.y += 0.02;
+      liner.castShadow = false; liner.receiveShadow = true;
+      group.add(liner);
+    }
+  }
+
   // ---------------------------------------------------------------- contact shadow
   const shadowTex = canvasTex((c, w, h) => {
     const g = c.createRadialGradient(w / 2, h / 2, 6, w / 2, h / 2, w / 2);
