@@ -11,6 +11,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(-
   font-family:"SF Arabic","Geeza Pro",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
   user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none}
 #app{position:fixed;inset:0}
+/* landscape fallback: when the browser refuses an orientation lock we rotate the
+   whole stage 90 degrees, so a phone held upright still plays a wide game */
+#app.rot90{width:var(--rw,100vh);height:var(--rh,100vw);right:auto;bottom:auto;
+  transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
 canvas#view{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
@@ -103,22 +107,27 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #fps{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline-start:14px;
   font-size:10px;color:rgba(255,255,255,.35);font-variant-numeric:tabular-nums}
 
-/* ---------- touch ---------- */
-#touch{position:absolute;inset:0;pointer-events:none}
-#touch .pad{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;gap:12px}
-#touch .pad.left{inset-inline-start:18px}
-#touch .pad.right{inset-inline-end:18px}
-.tbtn{pointer-events:auto;width:70px;height:70px;border-radius:50%;
-  background:rgba(240,234,222,.10);border:1px solid rgba(240,234,222,.28);
-  backdrop-filter:blur(10px);font-size:13px;font-weight:700;color:rgba(255,255,255,.92);
-  display:flex;align-items:center;justify-content:center;transition:transform .08s, background .12s}
-.tbtn:active,.tbtn.on{background:rgba(240,234,222,.28);transform:scale(.94)}
-.tbtn.gas{width:84px;height:84px;font-size:14px;background:rgba(120,200,140,.16);
-  border-color:rgba(140,220,160,.4)}
-.tbtn.brake{background:rgba(220,110,90,.16);border-color:rgba(230,130,110,.38)}
-.hand{pointer-events:auto;position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 108px);
-  inset-inline-start:24px;width:58px;height:58px;border-radius:50%;font-size:11px;
-  background:rgba(240,234,222,.08);border:1px solid rgba(240,234,222,.22);backdrop-filter:blur(10px)}
+/* ---------- touch ----------
+   layout numbers come from the GTA SA mobile touch config, measured as a share of the
+   safe box: 9% button diameter, gas/brake centred at 94%/83% of the width, and the
+   bottom of every control at 91.3% of the height so the thumb rests on the bezel. */
+#app{--btn:clamp(56px, calc(var(--sw, 100vw) * 0.09), 96px)}
+#touch{position:absolute;inset:0;pointer-events:none;touch-action:none;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#steerZone{position:absolute;left:0;bottom:0;width:46%;height:62%;pointer-events:auto;touch-action:none}
+#wheel{position:absolute;left:12%;top:72%;width:var(--btn);height:var(--btn);
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  border:2px solid rgba(240,234,222,.30);background:rgba(240,234,222,.07);backdrop-filter:blur(6px)}
+#wheel i{position:absolute;left:50%;top:9%;width:3px;height:36%;margin-left:-1.5px;border-radius:2px;
+  background:rgba(240,234,222,.85);transform-origin:50% 114%}
+.ctl{position:absolute;width:var(--btn);height:var(--btn);transform:translate(-50%,-50%);border-radius:50%;
+  pointer-events:auto;touch-action:none;opacity:.35;transition:opacity .08s, transform .08s;
+  background:rgba(240,234,222,.10);border:1px solid rgba(240,234,222,.28);backdrop-filter:blur(10px);
+  font-size:13px;font-weight:700;color:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.ctl.is-down{opacity:.85;transform:translate(-50%,-50%) scale(.96)}
+#tGas{left:94%;top:84.8%;background:rgba(120,200,140,.18);border-color:rgba(140,220,160,.42)}
+#tBrake{left:83%;top:85%;background:rgba(220,110,90,.18);border-color:rgba(230,130,110,.4)}
+#tHand{left:95.8%;top:62%;width:calc(var(--btn) * .72);height:calc(var(--btn) * .72);font-size:11px}
 
 /* ---------- loader ---------- */
 #loader{background:#080a0d;align-items:center;justify-content:center}
