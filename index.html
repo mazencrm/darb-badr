@@ -44,6 +44,20 @@
   <div id="settings" class="screen hidden">
     <div class="panel">
       <h2>الإعدادات</h2>
+      <div class="paintsec">
+        <div class="paint-head"><span>لون العربية</span><b id="paintHex">#1d4472</b></div>
+        <div class="swatches" id="swatches"></div>
+        <div class="wheelbox">
+          <canvas id="wheelCv" width="176" height="176" aria-label="عجلة الألوان"></canvas>
+          <div class="lgtcol">
+            <span>السطوع</span>
+            <input id="paintL" type="range" min="12" max="88" value="46">
+            <span>التشبّع</span>
+            <input id="paintS" type="range" min="0" max="100" value="72">
+          </div>
+        </div>
+      </div>
+
       <label class="opt"><span>الصوت</span><input id="optVol" type="range" min="0" max="100" value="70"></label>
       <label class="opt"><span>جودة الرسم</span>
         <select id="optQuality">
@@ -68,16 +82,11 @@
         </select>
       </label>
       <div class="opt-sub">العربية</div>
-      <label class="opt"><span>لون الدهان</span>
-        <select id="optPaint">
-          <option value="blue">أزرق</option>
-          <option value="white">أبيض</option>
-          <option value="black">أسود</option>
-          <option value="red">أحمر</option>
-          <option value="silver">رمادي فضي</option>
-          <option value="beige">بيج</option>
-        </select>
-      </label>
+      <select id="optPaint" class="hidden" tabindex="-1" aria-hidden="true">
+        <option value="blue">أزرق</option><option value="white">أبيض</option>
+        <option value="black">أسود</option><option value="red">أحمر</option>
+        <option value="silver">رمادي فضي</option><option value="beige">بيج</option>
+      </select>
       <label class="opt"><span>الجنوط</span>
         <select id="optRim">
           <option value="light">فضّي</option>

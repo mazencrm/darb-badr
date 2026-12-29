@@ -197,7 +197,50 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
   box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.35);
   touch-action: none; pointer-events: auto; z-index: 6;
   transition: box-shadow .15s;
+}
 @media (max-height: 420px) { #mini { width: 112px; height: 84px; top: 70px; } }
 
 .panel .opt-sub { margin: 12px 0 2px; font-size: 12px; letter-spacing: .08em; opacity: .62; }
 .opt input[type=range]{width:120px;accent-color:var(--sand)}
+
+/* ---------- car paint panel ---------- */
+.paintsec{display:flex;flex-direction:column;gap:10px;border:1px solid var(--stroke);
+  border-radius:14px;padding:12px;background:rgba(255,255,255,.03)}
+.paint-head{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.paint-head b{font-family:ui-monospace,monospace;font-size:11px;color:var(--sand);letter-spacing:.04em}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.28);padding:0;
+  transition:transform .12s ease, border-color .15s}
+.sw:active{transform:scale(.92)}
+.sw.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.28)}
+.wheelbox{display:flex;align-items:center;gap:14px}
+#wheelCv{width:132px;height:132px;touch-action:none;flex:0 0 auto}
+.lgtcol{display:flex;flex-direction:column;gap:4px;font-size:11px;color:rgba(242,236,224,.7);flex:1}
+.lgtcol input{width:100%;accent-color:var(--sand)}
+@media (min-width:700px){
+  #settings{align-items:stretch;justify-content:flex-end;padding:10px 12px;
+    background:linear-gradient(90deg,rgba(5,7,10,.05),rgba(5,7,10,.42));backdrop-filter:none}
+  #settings .panel{width:min(392px,48vw);max-height:none;overflow-y:auto;margin:0;gap:9px;padding:14px 16px}
+  #settings .panel h2{font-size:15px;margin:0}
+  #settings .opt{padding:5px 0}
+  .paintsec{flex-direction:row;align-items:center;gap:10px;padding:8px}
+  .paintsec .paint-head{position:absolute;opacity:0;pointer-events:none}
+  .wheelbox{flex-direction:column;gap:2px;flex:0 0 auto}
+  #wheelCv{width:92px;height:92px}
+  .lgtcol{display:none}
+  .swatches{flex:1;gap:7px}
+  .sw{width:26px;height:26px}
+}
+@media (max-width:699px){ #wheelCv{width:110px;height:110px} }
+
+/* landscape menu: one row of buttons at the bottom, so the car is not covered */
+@media (max-height:520px){
+  #menu{padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 12px)}
+  .menu-bottom{flex-direction:row;align-items:center;justify-content:center;gap:10px}
+  .menu-bottom .primary{width:auto;min-width:196px;padding:12px 24px;border-radius:14px}
+  .menu-bottom .primary .ar{font-size:16px}
+  .menu-bottom .row{order:2;gap:8px}
+  .menu-bottom .hint{display:none}
+  .brand .logo{font-size:26px}
+  .brand .sub{font-size:8px;margin-top:4px}
+}
