@@ -101,9 +101,9 @@
 
   <!-- ============ HUD ============ -->
   <div id="hud" class="hidden">
-    <canvas id="mini" width="300" height="300"></canvas>
+    <canvas id="mini" width="320" height="240"></canvas>
     <div id="speedo">
-      <div class="val"><span id="kmh">0</span><span class="unit">كم/س</span></div>
+      <div class="blk"><span id="kmh">0</span><span class="unit">كم/س</span></div>
       <div class="bar"><i id="rpm"></i></div>
     </div>
     <div id="topbar">
@@ -114,10 +114,40 @@
       </div>
     </div>
     <div id="touch" class="hidden">
-      <div id="steerZone"><div id="wheel"><i></i></div></div>
-      <button id="tBrake" class="ctl brake">فرامل</button>
-      <button id="tGas" class="ctl gas">بانزين</button>
-      <button id="tHand" class="ctl hand">هاند</button>
+      <div id="steerZone"><div id="steerHint"></div>
+        <div id="wheel"><svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="7"/>
+          <g stroke="rgba(255,255,255,.78)" stroke-width="6.5" stroke-linecap="round">
+            <line x1="50" y1="50" x2="50" y2="13"/>
+            <line x1="50" y1="50" x2="18" y2="69"/>
+            <line x1="50" y1="50" x2="82" y2="69"/>
+          </g>
+          <circle cx="50" cy="50" r="9.5" fill="rgba(255,255,255,.9)"/>
+        </svg></div>
+      </div>
+      <button id="tBrake" class="ctl" aria-label="فرامل">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4.5" y="4" width="15" height="16" rx="3.4" fill="currentColor"/>
+          <g stroke="rgba(0,0,0,.55)" stroke-width="1.6" stroke-linecap="round">
+            <line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="12.5" x2="16" y2="12.5"/>
+            <line x1="8" y1="16" x2="16" y2="16"/>
+          </g>
+        </svg><span>فرامل</span>
+      </button>
+      <button id="tGas" class="ctl" aria-label="بنزين">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 3h4.2c1.2 0 2.1 1 2.1 2.1v13.4c0 1.2-.9 2.2-2.1 2.2H10c-1.2 0-2.2-1-2.2-2.2V5.1C7.8 4 8.8 3 10 3z" fill="currentColor"/>
+          <g stroke="rgba(0,0,0,.5)" stroke-width="1.5" stroke-linecap="round">
+            <line x1="9.4" y1="8" x2="14.6" y2="8"/><line x1="9.4" y1="11.5" x2="14.6" y2="11.5"/>
+            <line x1="9.4" y1="15" x2="14.6" y2="15"/>
+          </g>
+        </svg><span>بنزين</span>
+      </button>
+      <button id="tHand" class="ctl hand" aria-label="فرامل يد">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 21v-6.2l-1.6-1.7a2 2 0 0 1-.3-2.3l3.4-6a2 2 0 0 1 3.4 2l-1.5 2.6h4.4a2 2 0 0 1 2 2.4l-1.1 5.6a3 3 0 0 1-3 2.4H9.6A2.6 2.6 0 0 1 7 21z" fill="currentColor"/>
+        </svg><span>هاند</span>
+      </button>
     </div>
     <div id="fps"></div>
   </div>
