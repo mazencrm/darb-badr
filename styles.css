@@ -179,3 +179,4 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 @media (max-height: 420px) { #mini { width: 100px; height: 100px; top: 76px; } }
 
 .panel .opt-sub { margin: 12px 0 2px; font-size: 12px; letter-spacing: .08em; opacity: .62; }
+.opt input[type=range]{width:120px;accent-color:var(--sand)}
