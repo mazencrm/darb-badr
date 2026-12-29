@@ -92,7 +92,7 @@ function buildEnv() {
   panel(16, 10, 0xffe6c4, 1.1, [0, 3, 18], [0, Math.PI, 0]);
   const pm = new THREE.PMREMGenerator(renderer);
   pm.compileEquirectangularShader();
-  const rt = pm.fromScene(s, 0.02);
+  const rt = pm.fromScene(s, 0.055);
   pm.dispose();
   return rt.texture;
 }

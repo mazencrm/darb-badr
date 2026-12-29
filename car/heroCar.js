@@ -344,6 +344,16 @@ export function buildHeroCar(THREE, opts = {}) {
       }
     }
     g.setAttribute('normal', new T.BufferAttribute(nrmAttr, 3));
+    const P = g.attributes.position.array, N = g.attributes.normal.array;
+    const ax = new T.Vector3(), bx = new T.Vector3(), cx2 = new T.Vector3(), vn = new T.Vector3();
+    const fn = new T.Vector3(), tmp = new T.Vector3();
+    for (let t = 0; t < index.length; t += 3) {
+      const i0 = index[t], i1 = index[t + 1], i2 = index[t + 2];
+      ax.fromArray(P, i0 * 3); bx.fromArray(P, i1 * 3); cx2.fromArray(P, i2 * 3);
+      fn.subVectors(bx, ax).cross(tmp.subVectors(cx2, ax));
+      vn.set(0, 0, 0).add(tmp.fromArray(N, i0 * 3)).add(tmp.fromArray(N, i1 * 3)).add(tmp.fromArray(N, i2 * 3));
+      if (fn.dot(vn) < 0) { index[t + 1] = i2; index[t + 2] = i1; }
+    }
     return g;
   }
 
@@ -375,7 +385,7 @@ export function buildHeroCar(THREE, opts = {}) {
       clearcoat: 1.0, clearcoatRoughness: 0.06, envMapIntensity: envIntensity,
     }),
     glass: new T.MeshPhysicalMaterial({
-      color: 0x0c1116, metalness: 0.15, roughness: 0.11,
+      color: 0x0c1116, metalness: 0.15, roughness: 0.24,
       clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 1.05,
       side: T.DoubleSide, transparent: false,
     }),
