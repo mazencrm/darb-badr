@@ -303,12 +303,11 @@ export async function buildHeroCar(THREE, opts = {}) {
   // the model's wheel wells are hollow black; a dark grey inner shell reads as a liner
   {
     const linerMat = new THREE.MeshStandardMaterial({
-      color: 0x8b9096, roughness: 0.9, metalness: 0.0, side: THREE.DoubleSide,
-      emissive: 0x15171a,
+      color: 0x2e3237, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide,
     });
     const mkGeo = (rad) => {
-      const g = new THREE.CylinderGeometry(rad, rad, 0.16, 28, 1, true, -Math.PI / 4, Math.PI / 2);
-      g.rotateZ(Math.PI / 2);   // axis along X, shell on top
+      const g = new THREE.CylinderGeometry(rad, rad, 0.18, 28, 1, true, 0, Math.PI);
+      g.rotateZ(Math.PI / 2);   // axis along X; theta 0 = +Z, so PI/4..3PI/4 is the top arc
       return g;
     };
     const geoFront = mkGeo(0.435), geoRear = mkGeo(0.415);
