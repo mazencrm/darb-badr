@@ -22,36 +22,36 @@ export function buildHeroCar(THREE, opts = {}) {
   // ---------------------------------------------------------------- geometry
   const L = 4.62;                 // overall length
   const X0 = -L / 2, X1 = L / 2;  // rear .. front
-  const WHEEL_R_F = 0.345, WHEEL_R_R = 0.360;
+  const WHEEL_R_F = 0.335, WHEEL_R_R = 0.345;
   const AXLE_F = 1.36, AXLE_R = -1.36;
-  const TRACK = 0.762;            // wheel centre |z|
+  const TRACK_F = 0.815, TRACK_R = 0.795;   // wheel centre |z|
   const ARCH_R = 0.405;           // wheel-arch opening radius
-  const WHEEL_W_F = 0.255, WHEEL_W_R = 0.305;
+  const WHEEL_W_F = 0.245, WHEEL_W_R = 0.285;
 
   // ---- longitudinal profile keyframes (x, halfWidths, heights) --------------
   const FIELDS = ['w', 'wTop', 'yTop', 'yBelt', 'sill', 'crown'];
   const KEY = [
-    { x: X0,        w: 0.780, wTop: 0.700, yTop: 0.860, yBelt: 0.820, sill: 0.300, crown: 0.020 },
-    { x: X0 + 0.13, w: 0.885, wTop: 0.790, yTop: 0.900, yBelt: 0.845, sill: 0.268, crown: 0.024 },
-    { x: X0 + 0.36, w: 0.938, wTop: 0.830, yTop: 0.945, yBelt: 0.875, sill: 0.232, crown: 0.028 },
-    { x: -1.70,     w: 0.962, wTop: 0.856, yTop: 0.968, yBelt: 0.898, sill: 0.200, crown: 0.030 },
-    { x: -1.36,     w: 0.972, wTop: 0.870, yTop: 0.980, yBelt: 0.905, sill: 0.175, crown: 0.030 },
-    { x: -1.05,     w: 0.962, wTop: 0.790, yTop: 1.005, yBelt: 0.880, sill: 0.163, crown: 0.026 },
-    { x: -0.80,     w: 0.952, wTop: 0.665, yTop: 1.105, yBelt: 0.850, sill: 0.158, crown: 0.022 },
-    { x: -0.45,     w: 0.944, wTop: 0.590, yTop: 1.215, yBelt: 0.815, sill: 0.156, crown: 0.018 },
-    { x: -0.15,     w: 0.940, wTop: 0.572, yTop: 1.238, yBelt: 0.800, sill: 0.154, crown: 0.016 },
-    { x: 0.10,      w: 0.940, wTop: 0.578, yTop: 1.232, yBelt: 0.795, sill: 0.152, crown: 0.016 },
-    { x: 0.28,      w: 0.943, wTop: 0.620, yTop: 1.190, yBelt: 0.792, sill: 0.150, crown: 0.018 },
-    { x: 0.48,      w: 0.946, wTop: 0.700, yTop: 1.070, yBelt: 0.800, sill: 0.148, crown: 0.020 },
-    { x: 0.62,      w: 0.949, wTop: 0.790, yTop: 0.950, yBelt: 0.810, sill: 0.147, crown: 0.022 },
-    { x: 0.88,      w: 0.954, wTop: 0.840, yTop: 0.860, yBelt: 0.785, sill: 0.146, crown: 0.026 },
-    { x: 1.15,      w: 0.961, wTop: 0.862, yTop: 0.808, yBelt: 0.752, sill: 0.144, crown: 0.030 },
-    { x: 1.36,      w: 0.966, wTop: 0.870, yTop: 0.792, yBelt: 0.740, sill: 0.144, crown: 0.030 },
-    { x: 1.62,      w: 0.958, wTop: 0.848, yTop: 0.762, yBelt: 0.718, sill: 0.148, crown: 0.032 },
-    { x: 1.90,      w: 0.932, wTop: 0.805, yTop: 0.726, yBelt: 0.692, sill: 0.160, crown: 0.032 },
-    { x: 2.10,      w: 0.884, wTop: 0.750, yTop: 0.694, yBelt: 0.664, sill: 0.180, crown: 0.030 },
-    { x: 2.22,      w: 0.868, wTop: 0.730, yTop: 0.676, yBelt: 0.652, sill: 0.206, crown: 0.028 },
-    { x: X1,        w: 0.845, wTop: 0.700, yTop: 0.664, yBelt: 0.646, sill: 0.205, crown: 0.024 },
+    { x: X0,        w: 0.815, wTop: 0.730, yTop: 0.845, yBelt: 0.808, sill: 0.300, crown: 0.020 },
+    { x: X0 + 0.13, w: 0.905, wTop: 0.800, yTop: 0.892, yBelt: 0.838, sill: 0.268, crown: 0.024 },
+    { x: X0 + 0.36, w: 0.950, wTop: 0.836, yTop: 0.938, yBelt: 0.868, sill: 0.232, crown: 0.028 },
+    { x: -1.70,     w: 0.968, wTop: 0.858, yTop: 0.962, yBelt: 0.892, sill: 0.200, crown: 0.030 },
+    { x: -1.36,     w: 0.968, wTop: 0.870, yTop: 0.972, yBelt: 0.898, sill: 0.175, crown: 0.030 },
+    { x: -1.05,     w: 0.942, wTop: 0.790, yTop: 1.000, yBelt: 0.874, sill: 0.163, crown: 0.026 },
+    { x: -0.80,     w: 0.930, wTop: 0.665, yTop: 1.098, yBelt: 0.848, sill: 0.158, crown: 0.022 },
+    { x: -0.45,     w: 0.924, wTop: 0.616, yTop: 1.192, yBelt: 0.812, sill: 0.156, crown: 0.018 },
+    { x: -0.15,     w: 0.922, wTop: 0.600, yTop: 1.208, yBelt: 0.798, sill: 0.154, crown: 0.016 },
+    { x: 0.10,      w: 0.922, wTop: 0.606, yTop: 1.204, yBelt: 0.792, sill: 0.152, crown: 0.016 },
+    { x: 0.28,      w: 0.924, wTop: 0.624, yTop: 1.180, yBelt: 0.790, sill: 0.150, crown: 0.018 },
+    { x: 0.48,      w: 0.928, wTop: 0.700, yTop: 1.058, yBelt: 0.798, sill: 0.148, crown: 0.020 },
+    { x: 0.62,      w: 0.936, wTop: 0.790, yTop: 0.940, yBelt: 0.808, sill: 0.147, crown: 0.022 },
+    { x: 0.88,      w: 0.950, wTop: 0.842, yTop: 0.852, yBelt: 0.782, sill: 0.146, crown: 0.026 },
+    { x: 1.15,      w: 0.966, wTop: 0.864, yTop: 0.800, yBelt: 0.750, sill: 0.144, crown: 0.030 },
+    { x: 1.36,      w: 0.968, wTop: 0.870, yTop: 0.782, yBelt: 0.738, sill: 0.144, crown: 0.030 },
+    { x: 1.62,      w: 0.952, wTop: 0.850, yTop: 0.748, yBelt: 0.714, sill: 0.148, crown: 0.032 },
+    { x: 1.90,      w: 0.918, wTop: 0.800, yTop: 0.700, yBelt: 0.676, sill: 0.160, crown: 0.032 },
+    { x: 2.10,      w: 0.878, wTop: 0.748, yTop: 0.652, yBelt: 0.634, sill: 0.180, crown: 0.030 },
+    { x: 2.22,      w: 0.845, wTop: 0.720, yTop: 0.604, yBelt: 0.590, sill: 0.200, crown: 0.026 },
+    { x: X1,        w: 0.790, wTop: 0.676, yTop: 0.556, yBelt: 0.544, sill: 0.196, crown: 0.024 },
   ];
 
 
@@ -104,7 +104,7 @@ export function buildHeroCar(THREE, opts = {}) {
     const yBelt = p.yBelt;
     const wBelt = w * 0.988;
     const sill = p.sill, yOuter = sill + lift;
-    const wBot = w * 0.945;
+    const wBot = w * 0.968;
     const rt = Math.min(0.075, Math.max(0.02, (yTop - yBelt) * 0.30, wTop * 0.055));
     const rb = Math.min(0.055, Math.max(0.012, (yBelt - yOuter) * 0.16));
     const crown = p.crown;
@@ -290,8 +290,8 @@ export function buildHeroCar(THREE, opts = {}) {
     const i = forward ? NS - 1 : 0;
     const st = stations[i];
     const verts = [], index = [];
-    const cx = st.x + (forward ? 0.022 : -0.022);
-    const cy = (st.yTop + st.sill) * 0.5;
+    const cx = st.x + (forward ? 0.085 : -0.014);
+    const cy = st.sill + (st.yTop - st.sill) * 0.38;
     for (let j = 0; j < RING; j++) {
       const r = st.ring[j];
       verts.push(st.x, r[1], r[0]);
@@ -334,7 +334,16 @@ export function buildHeroCar(THREE, opts = {}) {
     const g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(verts, 3));
     g.setIndex(index);
-    g.computeVertexNormals();
+    // use the body's own normals so the panel shades exactly like the surface
+    const nrmAttr = new Float32Array(verts.length);
+    let k = 0;
+    for (const i of cols) {
+      for (const j of jList) {
+        const nk = (i * RING + j) * 3;
+        nrmAttr[k++] = nrm[nk]; nrmAttr[k++] = nrm[nk + 1]; nrmAttr[k++] = nrm[nk + 2];
+      }
+    }
+    g.setAttribute('normal', new T.BufferAttribute(nrmAttr, 3));
     return g;
   }
 
@@ -366,9 +375,9 @@ export function buildHeroCar(THREE, opts = {}) {
       clearcoat: 1.0, clearcoatRoughness: 0.06, envMapIntensity: envIntensity,
     }),
     glass: new T.MeshPhysicalMaterial({
-      color: 0x0a0d12, metalness: 0.0, roughness: 0.06,
-      transparent: true, opacity: 0.74, envMapIntensity: 1.6,
-      clearcoat: 1.0, clearcoatRoughness: 0.02, side: T.DoubleSide, depthWrite: false,
+      color: 0x0c1116, metalness: 0.15, roughness: 0.11,
+      clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 1.05,
+      side: T.DoubleSide, transparent: false,
     }),
     glassDark: new T.MeshPhysicalMaterial({
       color: 0x05070a, metalness: 0.1, roughness: 0.10,
@@ -386,7 +395,7 @@ export function buildHeroCar(THREE, opts = {}) {
       color: 0xdfe9ff, metalness: 0.0, roughness: 0.06, transparent: true, opacity: 0.42,
       envMapIntensity: 2.4, clearcoat: 1.0,
     }),
-    drl: new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdfeaff, emissiveIntensity: 2.4, roughness: 0.3 }),
+    drl: new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xe8f0ff, emissiveIntensity: 3.4, roughness: 0.25 }),
     tail: new T.MeshStandardMaterial({ color: 0x3a0407, emissive: 0xff1018, emissiveIntensity: 1.4, roughness: 0.3 }),
     plate: new T.MeshStandardMaterial({ color: 0xe8e8e4, roughness: 0.55, metalness: 0.0 }),
   };
@@ -409,7 +418,6 @@ export function buildHeroCar(THREE, opts = {}) {
   const canopyGeo = patchGeometry(-0.99, 0.605, upperArc(), 0.005);
   if (canopyGeo) {
     const canopy = new T.Mesh(canopyGeo, mats.glass);
-    canopy.renderOrder = 2;
     group.add(canopy);
   }
   // engine cover glass on the rear deck
@@ -504,7 +512,7 @@ export function buildHeroCar(THREE, opts = {}) {
         sh.quadraticCurveTo(0.020, len * 0.55, 0.013, len);
         sh.lineTo(-0.013, len);
         sh.quadraticCurveTo(-0.020, len * 0.55, -0.028, 0);
-        const geo = new T.ExtrudeGeometry(sh, { depth: 0.026, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.005, bevelSegments: 2, curveSegments: 8 });
+        const geo = new T.ExtrudeGeometry(sh, { depth: 0.019, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2, curveSegments: 8 });
         const sp = new T.Mesh(geo, mats.alloy);
         sp.position.set(0, rimR * 0.16, -0.012);
         sp.rotation.y = 0;
@@ -531,9 +539,9 @@ export function buildHeroCar(THREE, opts = {}) {
       hat.rotation.x = Math.PI / 2;
       hat.position.z = width * 0.08;
       spin.add(hat);
-      const cal = new T.Mesh(new T.BoxGeometry(0.055, 0.15, 0.062), mats.caliper);
-      cal.position.set(radius * 0.40, radius * 0.30, -width * 0.02);
-      cal.rotation.z = -0.5;
+      const cal = new T.Mesh(new T.TorusGeometry(radius * 0.47, 0.026, 8, 10, Math.PI * 0.42), mats.caliper);
+      cal.position.z = -width * 0.02;
+      cal.rotation.z = -0.35;
       spin.add(cal);
     }
     return { root: w, spin };
@@ -543,7 +551,7 @@ export function buildHeroCar(THREE, opts = {}) {
   for (const [ax, rad, wid, isRear] of [[AXLE_F, WHEEL_R_F, WHEEL_W_F, false], [AXLE_R, WHEEL_R_R, WHEEL_W_R, true]]) {
     for (const side of [1, -1]) {
       const pivot = new T.Group();
-      pivot.position.set(ax, rad, side * TRACK);
+      pivot.position.set(ax, rad, side * (ax > 0 ? TRACK_F : TRACK_R));
       const wh = buildWheel(rad, wid, isRear);
       if (side < 0) wh.root.rotation.y = Math.PI;   // face outward
       pivot.add(wh.root);
@@ -566,7 +574,7 @@ export function buildHeroCar(THREE, opts = {}) {
       lg.setAttribute('position', new T.Float32BufferAttribute(v, 3));
       lg.setIndex(ix); lg.computeVertexNormals();
       const liner = new T.Mesh(lg, new T.MeshStandardMaterial({ color: 0x08090a, roughness: 0.95, side: T.DoubleSide }));
-      liner.position.set(ax, rad, side * TRACK);
+      liner.position.set(ax, rad, side * (ax > 0 ? TRACK_F : TRACK_R));
       group.add(liner);
     }
   }
@@ -661,21 +669,21 @@ export function buildHeroCar(THREE, opts = {}) {
   const tailMats = [];
   {
     const panel = new T.Mesh(new T.BoxGeometry(0.08, 0.24, 1.16), mats.trim);
-    panel.position.set(-2.30, 0.63, 0);
+    panel.position.set(-2.288, 0.63, 0);
     group.add(panel);
     for (const side of [1, -1]) {
       const lens = new T.Mesh(new T.BoxGeometry(0.05, 0.048, 0.46), mats.tail.clone());
-      lens.position.set(-2.345, 0.752, side * 0.34);
+      lens.position.set(-2.318, 0.742, side * 0.34);
       lens.rotation.y = side * 0.06;
       tailMats.push(lens.material);
       group.add(lens);
       const corner = new T.Mesh(new T.BoxGeometry(0.04, 0.040, 0.14), mats.tail.clone());
-      corner.position.set(-2.34, 0.665, side * 0.56);
+      corner.position.set(-2.316, 0.660, side * 0.56);
       tailMats.push(corner.material);
       group.add(corner);
     }
     const bar = new T.Mesh(new T.BoxGeometry(0.035, 0.022, 0.72), mats.tail.clone());
-    bar.position.set(-2.348, 0.762, 0);
+    bar.position.set(-2.320, 0.752, 0);
     tailMats.push(bar.material);
     group.add(bar);
 
@@ -697,21 +705,17 @@ export function buildHeroCar(THREE, opts = {}) {
     }
   }
 
-  // rear wing on two stalks
+  // ducktail: a lip folded into the rear deck
   {
     const shape = new T.Shape();
-    shape.moveTo(-0.105, 0.0);
-    shape.quadraticCurveTo(-0.02, 0.052, 0.105, 0.010);
-    shape.quadraticCurveTo(-0.01, 0.014, -0.105, 0.0);
-    const wing = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: 1.30, bevelEnabled: false, curveSegments: 12 }), mats.trim);
-    wing.rotation.y = Math.PI / 2;
-    wing.position.set(-2.10, 0.972, 0.65);
-    group.add(wing);
-    for (const side of [1, -1]) {
-      const stalk = new T.Mesh(new T.BoxGeometry(0.05, 0.085, 0.038), mats.trim);
-      stalk.position.set(-2.10, 0.940, side * 0.52);
-      group.add(stalk);
-    }
+    shape.moveTo(0, 0);
+    shape.quadraticCurveTo(0.055, 0.030, 0.115, 0.006);
+    shape.lineTo(0.115, 0.0);
+    shape.quadraticCurveTo(0.055, 0.016, 0, -0.006);
+    const lip = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: 1.34, bevelEnabled: false, curveSegments: 10 }), mats.paint);
+    lip.rotation.y = -Math.PI / 2;
+    lip.position.set(-2.20, 0.935, 0.67);
+    group.add(lip);
   }
 
   // number plate
@@ -727,7 +731,7 @@ export function buildHeroCar(THREE, opts = {}) {
     const tex = new T.CanvasTexture(cv);
     tex.colorSpace = T.SRGBColorSpace;
     const plate = new T.Mesh(new T.PlaneGeometry(0.34, 0.085), new T.MeshStandardMaterial({ map: tex, roughness: 0.6 }));
-    plate.position.set(-2.352, 0.545, 0);
+    plate.position.set(-2.322, 0.545, 0);
     plate.rotation.y = -Math.PI / 2;
     group.add(plate);
   }
