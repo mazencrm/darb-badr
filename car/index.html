@@ -170,6 +170,15 @@ function applyView(v) {
 }
 applyView(view);
 
+// orthographic side view for silhouette comparison: ?view=ortho
+if (params.get('view') === 'ortho') {
+  const halfH = 1.55;
+  const ortho = new THREE.OrthographicCamera(-halfH * camera.aspect, halfH * camera.aspect, halfH, -halfH, -50, 100);
+  ortho.position.set(0, 0.70, 12);
+  ortho.lookAt(0, 0.70, 0);
+  window.__ortho = ortho;
+}
+
 canvas.addEventListener('pointerdown', e => { orbit.dragging = true; orbit.lx = e.clientX; orbit.ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointerup', () => { orbit.dragging = false; });
 canvas.addEventListener('pointermove', e => {
@@ -185,7 +194,16 @@ canvas.addEventListener('wheel', e => {
 }, { passive: false });
 
 document.querySelectorAll('.views button').forEach(b => {
-  b.addEventListener('click', () => { view = VIEWS[b.dataset.v]; applyView(view); });
+  b.addEventListener('click', () => { view = VIEWS[b.dataset.v]; applyView(view);
+
+// orthographic side view for silhouette comparison: ?view=ortho
+if (params.get('view') === 'ortho') {
+  const halfH = 1.55;
+  const ortho = new THREE.OrthographicCamera(-halfH * camera.aspect, halfH * camera.aspect, halfH, -halfH, -50, 100);
+  ortho.position.set(0, 0.70, 12);
+  ortho.lookAt(0, 0.70, 0);
+  window.__ortho = ortho;
+} });
 });
 
 const clock = new THREE.Clock();
@@ -201,7 +219,7 @@ function frame() {
     camera.lookAt(orbit.target);
   }
   car.update(dt, 0, 0);
-  renderer.render(scene, camera);
+  renderer.render(scene, window.__ortho || camera);
   frameCount++;
   if (shotMode && frameCount >= 8) { document.title = 'READY ' + car.stats.triangles; return; }
   requestAnimationFrame(frame);

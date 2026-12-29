@@ -22,10 +22,10 @@ export function buildHeroCar(THREE, opts = {}) {
   // ---------------------------------------------------------------- geometry
   const L = 4.62;                 // overall length
   const X0 = -L / 2, X1 = L / 2;  // rear .. front
-  const WHEEL_R_F = 0.335, WHEEL_R_R = 0.345;
-  const AXLE_F = 1.36, AXLE_R = -1.36;
+  const WHEEL_R_F = 0.345, WHEEL_R_R = 0.352;
+  const AXLE_F = 1.41, AXLE_R = -1.36;
   const TRACK_F = 0.815, TRACK_R = 0.795;   // wheel centre |z|
-  const ARCH_R = 0.405;           // wheel-arch opening radius
+  const ARCH_R = 0.376;           // wheel-arch opening radius
   const WHEEL_W_F = 0.245, WHEEL_W_R = 0.285;
 
   // ---- longitudinal profile keyframes (x, halfWidths, heights) --------------
@@ -50,8 +50,8 @@ export function buildHeroCar(THREE, opts = {}) {
     { x: 1.62,      w: 0.952, wTop: 0.850, yTop: 0.748, yBelt: 0.714, sill: 0.148, crown: 0.032 },
     { x: 1.90,      w: 0.918, wTop: 0.800, yTop: 0.700, yBelt: 0.676, sill: 0.160, crown: 0.032 },
     { x: 2.10,      w: 0.878, wTop: 0.748, yTop: 0.652, yBelt: 0.634, sill: 0.180, crown: 0.030 },
-    { x: 2.22,      w: 0.845, wTop: 0.720, yTop: 0.604, yBelt: 0.590, sill: 0.200, crown: 0.026 },
-    { x: X1,        w: 0.790, wTop: 0.676, yTop: 0.556, yBelt: 0.544, sill: 0.196, crown: 0.024 },
+    { x: 2.22,      w: 0.822, wTop: 0.700, yTop: 0.606, yBelt: 0.592, sill: 0.200, crown: 0.026 },
+    { x: X1,        w: 0.752, wTop: 0.646, yTop: 0.556, yBelt: 0.544, sill: 0.196, crown: 0.024 },
   ];
 
 
@@ -385,8 +385,8 @@ export function buildHeroCar(THREE, opts = {}) {
       clearcoat: 1.0, clearcoatRoughness: 0.06, envMapIntensity: envIntensity,
     }),
     glass: new T.MeshPhysicalMaterial({
-      color: 0x0c1116, metalness: 0.15, roughness: 0.24,
-      clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 1.05,
+      color: 0x0a0e13, metalness: 0.08, roughness: 0.46,
+      clearcoat: 0.55, clearcoatRoughness: 0.12, envMapIntensity: 0.22,
       side: T.DoubleSide, transparent: false,
     }),
     glassDark: new T.MeshPhysicalMaterial({
@@ -723,8 +723,7 @@ export function buildHeroCar(THREE, opts = {}) {
     shape.lineTo(0.115, 0.0);
     shape.quadraticCurveTo(0.055, 0.016, 0, -0.006);
     const lip = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: 1.34, bevelEnabled: false, curveSegments: 10 }), mats.paint);
-    lip.rotation.y = -Math.PI / 2;
-    lip.position.set(-2.20, 0.935, 0.67);
+    lip.position.set(-2.20, 0.935, -0.67);
     group.add(lip);
   }
 
