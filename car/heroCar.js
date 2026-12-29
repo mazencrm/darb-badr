@@ -12,7 +12,19 @@
  * Model space: +Z is the nose, +Y up, 1 unit = 1 m. The car sits on y = 0.
  */
 import { GLTFLoader } from './GLTFLoader.js';
+import { DRACOLoader } from './DRACOLoader.js';
 import { mergeGeometries } from './BufferGeometryUtils.js';
+
+export const PRESETS = [
+  { name: 'Carmine Candy', color: 0xb3200e, metalness: 0.55, roughness: 0.22 },
+  { name: 'Black',         color: 0x0a0a0c, metalness: 0.85, roughness: 0.18 },
+  { name: 'White',         color: 0xf2f3f5, metalness: 0.25, roughness: 0.28 },
+  { name: 'Silver',        color: 0xb9bcc2, metalness: 0.95, roughness: 0.20 },
+  { name: 'Blue',          color: 0x13418f, metalness: 0.55, roughness: 0.24 },
+  { name: 'Matte Grey',    color: 0x4a4e55, metalness: 0.30, roughness: 0.62 },
+  { name: 'Orange',        color: 0xd4581e, metalness: 0.50, roughness: 0.26 },
+  { name: 'Yellow',        color: 0xe8b207, metalness: 0.45, roughness: 0.24 },
+];
 
 const WHEELS = {
   WheelFrontL: { front: true }, WheelFrontR: { front: true },
@@ -21,10 +33,21 @@ const WHEELS = {
 
 export async function buildHeroCar(THREE, opts = {}) {
   const url = opts.url || './car-concept.glb';
-  const paintHex = opts.paint === undefined ? 0xd4581e : opts.paint;
+  let paintSpec = { color: opts.paint === undefined ? PRESETS[0].color : opts.paint,
+                    metalness: 0.55, roughness: 0.22 };
+  if (paintSpec.color && typeof paintSpec.color === 'object') {
+    paintSpec = { color: paintSpec.color.color, metalness: paintSpec.color.metalness ?? 0.55,
+                  roughness: paintSpec.color.roughness ?? 0.22 };
+  }
   const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : null;
 
   const loader = new GLTFLoader();
+  if (opts.draco !== false) {
+    // decoder files sit next to the page: no CDN, nothing outside this folder
+    const draco = new DRACOLoader();
+    draco.setDecoderPath(opts.decoderPath || './');
+    loader.setDRACOLoader(draco);
+  }
   const gltf = await new Promise((resolve, reject) => {
     loader.load(url, resolve, e => {
       if (onProgress && e && e.total) onProgress(e.loaded / e.total);
@@ -87,8 +110,8 @@ export async function buildHeroCar(THREE, opts = {}) {
     let out = m;
     const n = (m.name || '').toLowerCase();
     if (n.startsWith('paint')) {
-      m.color = new THREE.Color(paintHex);
-      m.metalness = 0.45; m.roughness = 0.30;
+      m.color = new THREE.Color(paintSpec.color);
+      m.metalness = paintSpec.metalness; m.roughness = paintSpec.roughness;
       m.clearcoat = 1.0; m.clearcoatRoughness = 0.06;
       m.envMapIntensity = 1.05;
       if (m.normalMap) m.normalMap = null;
@@ -108,9 +131,30 @@ export async function buildHeroCar(THREE, opts = {}) {
       out = new THREE.MeshStandardMaterial({ map: plateTex, roughness: 0.55, metalness: 0.0 });
       out.name = 'License';
     } else if (n.indexOf('tireside') === 0) {
+      const painted = (tex, rects, fill) => {
+        try {
+          if (!tex || !tex.image) return tex || null;
+          const img = tex.image;
+          const w = img.width || 1024, h = img.height || 1024;
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const g = c.getContext('2d');
+          g.drawImage(img, 0, 0, w, h);
+          g.fillStyle = fill;
+          for (const r of rects) g.fillRect(r.u0 * w, (1 - r.v1) * h, (r.u1 - r.u0) * w, (r.v1 - r.v0) * h);
+          const t = new THREE.CanvasTexture(c);
+          if (tex.colorSpace) t.colorSpace = tex.colorSpace;
+          t.flipY = tex.flipY; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT;
+          t.anisotropy = 8; t.needsUpdate = true;
+          return t;
+        } catch (e) { console.error('painted failed', e && e.message); return tex; }
+      };
+      const LOGO = [ { u0: 0.011, u1: 0.085, v0: 0.355, v1: 0.615 }, { u0: 0.937, u1: 0.993, v0: 0.425, v1: 0.576 } ];
+      const BRAND = [ { u0: 0.43, u1: 0.57, v0: 0.88, v1: 0.93 } ];
       out = new THREE.MeshStandardMaterial({
-        map: sidewallTex, normalMap: flatNormal, normalScale: new THREE.Vector2(0, 0),
-        roughness: 0.92, metalness: 0.0,
+        map: painted(m.map, LOGO, '#121316'),
+        normalMap: painted(m.normalMap, LOGO.concat(BRAND), 'rgb(128,128,255)'),
+        roughness: 0.9, metalness: 0.0,
       });
       out.name = 'TyreSide';
     } else if (n.indexOf('tiretread') === 0) {
@@ -290,8 +334,26 @@ export async function buildHeroCar(THREE, opts = {}) {
   }
   update(0, 0, 0);
 
+  // repaint without rebuilding: touches only the paint materials
+  function setPaint(spec) {
+    let color, metalness, roughness;
+    if (spec && typeof spec === 'object') {
+      color = spec.color; metalness = spec.metalness; roughness = spec.roughness;
+    } else { color = spec; }
+    if (color === undefined || color === null) return;
+    const c = new THREE.Color(color);
+    for (const m of paintMats) {
+      m.color.copy(c);
+      if (metalness !== undefined) m.metalness = metalness;
+      if (roughness !== undefined) m.roughness = roughness;
+      m.needsUpdate = true;
+    }
+  }
+
+  group.setPaint = setPaint;
+
   return {
-    group, update,
+    group, update, setPaint,
     materials: { paint: paintMats },
     stats: { triangles: Math.round(triangles), drawCalls: draws },
     rigs,
