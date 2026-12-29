@@ -185,13 +185,14 @@ const hud = document.getElementById('hud');
 const t0 = performance.now();
 let bytes = 0;
 const car = await buildHeroCar(THREE, {
-  paint: 0xd4581e,
+  paint: params.get('paint') || 0xb3200e,
   merge: params.get('merge') !== '0',
   onProgress: p => { document.getElementById('load').textContent = 'LOADING ' + Math.round(p * 100) + '%'; },
 }).catch(err => {
   document.getElementById('load').textContent = 'LOAD FAILED: ' + err.message;
   throw err;
 });
+if (params.get('setpaint')) car.setPaint(params.get('setpaint'));
 scene.add(car.group);
 const loadMs = Math.round(performance.now() - t0);
 document.getElementById('load').classList.add('done');
