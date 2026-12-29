@@ -303,15 +303,22 @@ export async function buildHeroCar(THREE, opts = {}) {
   // the model's wheel wells are hollow black; a dark grey inner shell reads as a liner
   {
     const linerMat = new THREE.MeshStandardMaterial({
-      color: 0x1b1e23, roughness: 0.95, metalness: 0.0, side: THREE.BackSide,
+      color: 0x8b9096, roughness: 0.9, metalness: 0.0, side: THREE.DoubleSide,
+      emissive: 0x15171a,
     });
-    const linerGeo = new THREE.CylinderGeometry(0.372, 0.372, 0.30, 28, 1, true, 0, Math.PI);
-    linerGeo.rotateZ(Math.PI / 2);   // axis along X, shell on top
+    const mkGeo = (rad) => {
+      const g = new THREE.CylinderGeometry(rad, rad, 0.16, 28, 1, true, -Math.PI / 4, Math.PI / 2);
+      g.rotateZ(Math.PI / 2);   // axis along X, shell on top
+      return g;
+    };
+    const geoFront = mkGeo(0.435), geoRear = mkGeo(0.415);
     for (const r of rigs) {
-      const liner = new THREE.Mesh(linerGeo, linerMat);
+      const liner = new THREE.Mesh(r.front ? geoFront : geoRear, linerMat);
       liner.name = 'archLiner';
       liner.position.copy(r.steer.position);
-      liner.position.y += 0.02;
+      liner.position.y += 0.0;
+      liner.position.x -= Math.sign(liner.position.x) * 0.055;   // pull it inboard, clear of the fender skin
+      liner.scale.set(1, 0.96, 1);
       liner.castShadow = false; liner.receiveShadow = true;
       group.add(liner);
     }
