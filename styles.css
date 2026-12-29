@@ -59,11 +59,13 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 /* short landscape phones: keep the panel compact and scrollable */
 @media (max-height:460px){
   .panel{padding:14px 18px;gap:8px;border-radius:16px;width:min(420px,80vw)}
-  #settings .panel{width:min(580px,88vw);display:grid;grid-template-columns:1fr 1fr;
-    column-gap:20px;row-gap:4px;align-items:center}
-  #settings .panel h2{grid-column:1/-1}
-  #settings .opt{justify-content:flex-start;gap:14px}
-  #settings .panel .primary.small{grid-column:1/-1;justify-self:center;min-width:180px}
+  #settings .panel{width:min(440px,90vw);display:flex;flex-direction:column;gap:0}
+  #settings .opt{justify-content:space-between;gap:12px;min-width:0;padding:4px 0;font-size:12.5px}
+  #settings .opt select{min-width:88px;padding:4px 8px;font-size:12px}
+  #settings .opt input[type=checkbox]{width:16px;height:16px}
+  #settings .panel h2{font-size:13px;margin:0 0 2px}
+  #settings .opt-sub{margin:4px 0 0;font-size:10.5px}
+  #settings .panel .primary.small{justify-self:center;min-width:180px;margin-top:6px}
   .panel h2{font-size:14px;margin:0}
   .opt{padding:7px 0;font-size:13px}
   .opt input[type=checkbox]{width:18px;height:18px}
@@ -175,3 +177,5 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
   background: rgba(18,22,26,.72); z-index: 7; pointer-events: none;
 }
 @media (max-height: 420px) { #mini { width: 100px; height: 100px; top: 76px; } }
+
+.panel .opt-sub { margin: 12px 0 2px; font-size: 12px; letter-spacing: .08em; opacity: .62; }
