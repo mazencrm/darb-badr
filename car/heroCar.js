@@ -150,11 +150,16 @@ export async function buildHeroCar(THREE, opts = {}) {
           return t;
         } catch (e) { console.error('painted failed', e && e.message); return tex; }
       };
-      const LOGO = [ { u0: 0.011, u1: 0.085, v0: 0.355, v1: 0.615 }, { u0: 0.937, u1: 0.993, v0: 0.425, v1: 0.576 } ];
-      const BRAND = [ { u0: 0.43, u1: 0.57, v0: 0.88, v1: 0.93 } ];
+      // rects are UV, v measured from the bottom of the texture
+      const TEXT_TOP    = { u0: 0.04, u1: 0.96, v0: 0.87, v1: 1.0 };   // TREADWEAR / TRACTION / TEMPERATURE
+      const TEXT_BOTTOM = { u0: 0.33, u1: 0.67, v0: 0.04, v1: 0.15 };   // mirrored EXTREMECONTACT on the inner face
+      const KHRONOS     = { u0: 0.0,  u1: 0.08, v0: 0.33, v1: 0.72 };
+      const DOT_LINE    = { u0: 0.05, u1: 0.15, v0: 0.33, v1: 0.62 };
+      const COMMERCE    = { u0: 0.92, u1: 1.0,  v0: 0.38, v1: 0.68 };
+      const ALL = [TEXT_TOP, TEXT_BOTTOM, KHRONOS, DOT_LINE, COMMERCE];
       out = new THREE.MeshStandardMaterial({
-        map: painted(m.map, LOGO, '#121316'),
-        normalMap: painted(m.normalMap, LOGO.concat(BRAND), 'rgb(128,128,255)'),
+        map: painted(m.map, ALL, '#121316'),
+        normalMap: painted(m.normalMap, ALL, 'rgb(128,128,255)'),
         roughness: 0.9, metalness: 0.0,
       });
       out.name = 'TyreSide';
