@@ -244,3 +244,16 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
   .brand .logo{font-size:26px}
   .brand .sub{font-size:8px;margin-top:4px}
 }
+
+/* splash: keep the bar and its label clear of the bottom edge on short screens */
+@media (max-height:460px){
+  .loadwrap{bottom:calc(env(safe-area-inset-bottom,0px) + 34px);gap:7px}
+  .intro-skip{display:none}
+  .intro-mark .i1{font-size:46px}
+  .intro-mark .i2{font-size:31px}
+  .intro-line{font-size:12px}
+  .intro-sub{font-size:10px}
+}
+.lbar{height:3px;background:rgba(255,255,255,.14)}
+.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a227,#f0d98a);
+  box-shadow:0 0 12px rgba(201,162,39,.55);transition:width .25s ease}
