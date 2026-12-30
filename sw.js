@@ -1,4 +1,4 @@
-const CACHE = 'darb-badr-v87';
+const CACHE = 'darb-badr-v88';
 // everything the game needs to boot and drive with no network at all
 const SHELL = [
   './', './index.html', './styles.css', './bundle.js',
