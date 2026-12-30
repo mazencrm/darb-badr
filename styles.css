@@ -114,6 +114,8 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #touch{position:absolute;inset:0;pointer-events:none;touch-action:none;
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #steerZone{position:absolute;left:0;bottom:0;width:46%;height:62%;pointer-events:auto;touch-action:none}
+/* free-look drag area: the middle of the screen, clear of the wheel and the pedals */
+#lookZone{position:absolute;left:47%;right:22%;top:22%;bottom:0;pointer-events:auto;touch-action:none;z-index:2}
 /* the drag area has to be visible or nobody knows where to put a thumb */
 #steerHint{position:absolute;left:9%;top:52%;width:calc(var(--btn) * 2.35);height:calc(var(--btn) * 2.35);
   transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
