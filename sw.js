@@ -1,9 +1,9 @@
-const CACHE = 'darb-badr-v91';
+const CACHE = 'darb-badr-v92';
 // everything the game needs to boot and drive with no network at all
 const SHELL = [
   './', './index.html', './styles.css', './bundle.js',
   './manifest.webmanifest', './favicon.png', './icon-192.png', './icon-512.png',
-  './car.glb', './traffic.glb', './world.json', './sky.hdr',
+  './car.glb', './traffic.glb', './world.json', './sky.hdr', './rapier.wasm',
   './audio/engine-loop.ogg', './audio/ambience.ogg',
 ];
 
