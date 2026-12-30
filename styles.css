@@ -257,3 +257,19 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .lbar{height:3px;background:rgba(255,255,255,.14)}
 .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a227,#f0d98a);
   box-shadow:0 0 12px rgba(201,162,39,.55);transition:width .25s ease}
+
+/* ---------- about: source credits + settings danger button ---------- */
+#about .panel{max-width:560px}
+.credits{margin:10px 0 6px;padding:10px 12px;border:1px solid rgba(226,199,148,.22);
+  border-radius:10px;background:rgba(226,199,148,.045);text-align:start}
+.cred-h{font-size:10.5px;letter-spacing:.12em;color:var(--sand);opacity:.85;margin-bottom:6px}
+.credits p{margin:5px 0;font-size:11.5px;line-height:1.6;opacity:.9}
+.credits a{color:var(--sand);text-decoration:underline;text-underline-offset:2px}
+#btnClear.danger{color:#f0b9a8;border-color:rgba(240,150,120,.35);margin-top:6px}
+#btnClear.armed{background:rgba(240,120,90,.16);color:#ffd9cd}
+@media (max-height:460px){
+  #about .panel{padding:10px 14px}
+  #about .panel p{font-size:10.5px;line-height:1.5;margin:3px 0}
+  .credits{margin:6px 0;padding:7px 10px}
+  .credits p{font-size:10px;margin:3px 0}
+}
