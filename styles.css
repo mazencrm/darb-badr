@@ -273,3 +273,36 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
   .credits{margin:6px 0;padding:7px 10px}
   .credits p{font-size:10px;margin:3px 0}
 }
+
+/* ---------- short screens: the panel scrolls, the buttons stay reachable ---------- */
+.pfoot{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+@media (max-height:560px){
+  #settings .panel,#about .panel{max-height:calc(100% - 14px);overflow-y:auto;overflow-x:hidden;
+    scrollbar-width:thin;gap:0;padding:12px 16px}
+  #settings .panel::-webkit-scrollbar,#about .panel::-webkit-scrollbar{width:6px}
+  #settings .panel::-webkit-scrollbar-thumb,#about .panel::-webkit-scrollbar-thumb{background:rgba(226,199,148,.35);border-radius:3px}
+  .pfoot{position:sticky;bottom:-12px;margin-top:8px;padding:8px 0 12px;
+    background:linear-gradient(to top,rgba(14,17,23,.98) 55%,rgba(14,17,23,0))}
+  /* compact paint block so the wheel does not eat the whole panel */
+  #settings .paintsec{gap:6px;padding:7px}
+  #settings #wheelCv{width:88px;height:88px}
+  #settings .swatches{gap:5px}
+  #settings .sw{width:20px;height:20px}
+  #settings .paint-head{font-size:11px}
+}
+
+@media (max-height:560px){
+  #settings .panel{padding:8px 14px}
+  #settings .panel h2{font-size:12.5px;margin:0 0 2px}
+  #settings #wheelCv{width:72px;height:72px}
+  #settings .sw{width:18px;height:18px}
+  #settings .paintsec{padding:5px 7px;gap:5px}
+  #settings .swatches{gap:5px}
+  #settings .opt{padding:2px 0;font-size:12px}
+  #settings .opt select{padding:2px 6px;font-size:11.5px}
+  #settings .opt input[type=checkbox]{width:14px;height:14px}
+  #settings .opt-sub{margin:3px 0 0;font-size:10px}
+  .pfoot{margin-top:2px;padding:4px 0 6px}
+  .panel .primary.small{padding:7px 14px;font-size:12px}
+  #btnClear{padding:6px 10px;font-size:11px}
+}
