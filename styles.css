@@ -55,8 +55,8 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .hint{font-size:11px;color:rgba(242,236,224,.45);letter-spacing:.02em}
 
 /* ---------- panels ---------- */
-#settings,#about,#pause{align-items:center;justify-content:center;background:rgba(5,7,10,.62);backdrop-filter:blur(14px)}
-#pause{z-index:20}   /* the pause panel must cover the floating minimap */
+#settings,#about,#pause,#result{align-items:center;justify-content:center;background:rgba(5,7,10,.62);backdrop-filter:blur(14px)}
+#pause,#result{z-index:20}   /* the pause panel must cover the floating minimap */
 .panel{width:min(380px,88vw);background:var(--glass);border:1px solid var(--stroke);
   border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;
   box-shadow:0 24px 60px rgba(0,0,0,.55);
@@ -313,3 +313,27 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
   .panel .primary.small{padding:7px 14px;font-size:12px}
   #btnClear{padding:6px 10px;font-size:11px}
 }
+
+/* ---------- delivery mission ---------- */
+#mission{position:absolute;top:calc(env(safe-area-inset-top,0px) + 44px);left:14px;right:auto;
+  min-width:186px;max-width:44vw;padding:9px 12px 8px;border-radius:12px;
+  background:rgba(10,13,18,.62);border:1px solid var(--stroke);backdrop-filter:blur(10px);
+  pointer-events:none}
+#mission .m-head{display:flex;align-items:center;gap:7px;font-size:13px}
+#mission .m-tag{font-size:10px;letter-spacing:.14em;color:var(--ink);background:var(--sand);
+  border-radius:5px;padding:2px 6px;font-weight:700}
+#mission .m-head b{font-weight:700;color:var(--cream)}
+#mission .m-goal{font-size:11px;color:rgba(242,236,224,.66);margin-top:4px;line-height:1.45}
+#mission .m-stats{display:flex;gap:14px;margin-top:8px}
+#mission .m-stats div{display:flex;flex-direction:column;line-height:1.1}
+#mission .m-stats b{font-size:15px;font-weight:800;color:var(--cream);font-variant-numeric:tabular-nums}
+#mission .m-stats i{font-size:9px;font-style:normal;color:rgba(242,236,224,.5);margin-top:3px}
+.stats{font-size:12px;color:rgba(242,236,224,.72);margin-bottom:4px}
+.stats b{color:var(--sand);font-weight:800}
+.rrows{display:flex;flex-direction:column;gap:9px;margin:14px 0 18px}
+.rrows div{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:14px;color:rgba(242,236,224,.7)}
+.rrows b{color:var(--cream);font-weight:800;font-variant-numeric:tabular-nums}
+.rrows .rsum{padding-top:9px;border-top:1px solid var(--stroke)}
+.rrows .rsum b{color:var(--sand);font-size:18px}
+.rfoot{display:flex;flex-direction:column;gap:9px}

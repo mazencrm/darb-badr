@@ -28,6 +28,7 @@
       <div class="loc">الحي المتميز · مدينة بدر</div>
     </div>
     <div class="menu-bottom">
+      <div class="stats" id="menuStats"><b id="stCash">0</b> ج.م · <b id="stJobs">0</b> مهمة</div>
       <button id="btnPlay" class="primary">
         <span class="ar">ابدأ اللعب</span>
         <span class="en">PLAY</span>
@@ -133,6 +134,15 @@
       <div class="blk"><span id="kmh">0</span><span class="unit">كم/س</span></div>
       <div class="bar"><i id="rpm"></i></div>
     </div>
+    <div id="mission" class="hidden">
+      <div class="m-head"><span class="m-tag">توصيل</span><b id="mCustomer">—</b></div>
+      <div class="m-goal" id="mGoal">—</div>
+      <div class="m-stats">
+        <div><b id="mTimer">0:00</b><i>الوقت</i></div>
+        <div><b id="mDist">0 م</b><i>للهدف</i></div>
+        <div><b id="mCash">0</b><i>ج.م</i></div>
+      </div>
+    </div>
     <div id="topbar">
       <div id="zone">الحي المتميز</div>
       <div class="tbtns">
@@ -188,6 +198,23 @@
       <h2>متوقف</h2>
       <button id="btnResume" class="primary small">كمّل</button>
       <button id="btnToMenu" class="ghost">القائمة الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div id="result" class="screen hidden">
+    <div class="panel">
+      <h2>التوصيل خلص</h2>
+      <div class="rrows">
+        <div><span>الوقت</span><b id="rTime">—</b></div>
+        <div><span>المسافة</span><b id="rDist">—</b></div>
+        <div><span>المكافأة</span><b id="rCash">—</b></div>
+        <div class="rsum"><span>رصيدك</span><b id="rTotal">—</b></div>
+      </div>
+      <div class="rfoot">
+        <button id="btnNext" class="primary small">مهمة تانية</button>
+        <button id="btnResultMenu" class="ghost">القائمة الرئيسية</button>
+      </div>
     </div>
   </div>
 
