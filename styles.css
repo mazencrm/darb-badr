@@ -337,3 +337,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .rrows .rsum{padding-top:9px;border-top:1px solid var(--stroke)}
 .rrows .rsum b{color:var(--sand);font-size:18px}
 .rfoot{display:flex;flex-direction:column;gap:9px}
+
+#tilt{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:30;
+  background:rgba(10,13,18,.86);border:1px solid var(--stroke);border-radius:100px;
+  padding:8px 16px;font-size:12px;color:var(--cream);pointer-events:none;backdrop-filter:blur(8px)}
