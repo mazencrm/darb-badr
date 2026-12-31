@@ -104,8 +104,10 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #speedo .bar{width:74px;height:3px;background:rgba(0,0,0,.45);border-radius:3px;margin:7px auto 0;overflow:hidden}
 #speedo .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#8fd6a0,#e8d17a,#e0794f);
   transition:width .08s linear}
-#fps{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline-start:14px;
-  font-size:10px;color:rgba(255,255,255,.35);font-variant-numeric:tabular-nums}
+#fps{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:15;
+  font-size:11px;color:rgba(255,255,255,.92);background:rgba(10,13,18,.74);
+  border:1px solid var(--stroke);border-radius:100px;padding:4px 12px;white-space:nowrap;
+  font-variant-numeric:tabular-nums;pointer-events:none}
 
 /* ---------- touch ----------
    layout numbers come from the GTA SA mobile touch config, measured as a share of the
